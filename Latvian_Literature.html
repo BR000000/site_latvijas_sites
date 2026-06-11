@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latviešu Literatūra</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Montserrat,sans-serif;
+background:#0b1020;
+overflow-x:hidden;
+color:white;
+}
+
+.page{
+display:none;
+min-height:100vh;
+padding:40px 20px;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+position:relative;
+}
+
+.active{display:flex;}
+
+.page::before{
+content:"";
+position:absolute;
+inset:0;
+background:radial-gradient(circle at top right,rgba(255,255,255,.12),transparent 40%);
+pointer-events:none;
+}
+
+#menu{
+background:linear-gradient(135deg,#0f172a,#1d4ed8,#06b6d4);
+}
+
+#sk-home,#sk-sizets,#sk-autors,#sk-varoni,#sk-citati,#sk-viedokli{
+background:linear-gradient(135deg,#7c2d12,#ea580c,#fbbf24);
+}
+
+#na-home,#na-sizets,#na-autors,#na-varoni,#na-citati,#na-viedokli{
+background:linear-gradient(135deg,#111827,#334155,#64748b);
+}
+
+.hero{
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(20px);
+padding:40px;
+border-radius:30px;
+max-width:1100px;
+width:100%;
+box-shadow:0 20px 60px rgba(0,0,0,.35);
+border:1px solid rgba(255,255,255,.15);
+}
+
+h1{
+font-size:clamp(3rem,7vw,6rem);
+font-weight:800;
+margin-bottom:15px;
+text-align:center;
+}
+
+p{
+font-size:1.15rem;
+line-height:1.8;
+text-align:center;
+}
+
+.buttons{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+justify-content:center;
+margin-top:30px;
+}
+
+button{
+border:none;
+padding:16px 28px;
+border-radius:18px;
+background:white;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+font-size:1rem;
+}
+
+button:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+
+.edit-box{
+width:min(1000px,100%);
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(20px);
+border-radius:24px;
+padding:25px;
+margin:12px;
+border:1px solid rgba(255,255,255,.15);
+}
+
+h2{
+margin-bottom:10px;
+}
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+width:100%;
+}
+
+.logo{
+font-size:80px;
+margin-bottom:10px;
+}
+
+@media(max-width:700px){
+.hero{padding:25px}
+button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div id="menu" class="page active">
+<div class="hero">
+<div class="logo">📚</div>
+<h1>Latviešu Literatūra</h1>
+<p>Interaktīva 9. klases literatūras prezentācija</p>
+<div class="buttons">
+<button onclick="showPage('sk-home')">Skroderdienas Silmačos</button>
+<button onclick="showPage('na-home')">Nāves ēnā</button>
+</div>
+</div>
+</div>
+
+<div id="sk-home" class="page">
+<div class="hero">
+<h1>Skroderdienas Silmačos</h1>
+<p>Rūdolfa Blaumaņa slavenākā komēdija.</p>
+<div class="buttons">
+<button onclick="showPage('sk-sizets')">Sižets</button>
+<button onclick="showPage('sk-autors')">Autors</button>
+<button onclick="showPage('sk-varoni')">Varoņi</button>
+<button onclick="showPage('sk-citati')">Citāti</button>
+<button onclick="showPage('sk-viedokli')">Viedoklis</button>
+<button onclick="showPage('menu')">Izvēlne</button>
+</div>
+</div>
+</div>
+
+<div id="sk-sizets" class="page"><div class="hero"><h1>Sižets</h1><div class="edit-box"><p>Luga notiek Silmačos pirms Jāņiem, kur notikumu centrā ir Antonijas un Alekša kāzas.</p></div><div class="buttons"><button onclick="showPage('sk-home')">Atpakaļ</button></div></div></div>
+
+<div id="sk-autors" class="page"><div class="hero"><h1>Autors</h1><div class="edit-box"><p>Rūdolfs Blaumanis ir viens no ievērojamākajiem latviešu rakstniekiem un dramaturgiem.</p></div><div class="buttons"><button onclick="showPage('sk-home')">Atpakaļ</button></div></div></div>
+
+<div id="sk-varoni" class="page"><div class="hero"><h1>Galvenie varoņi</h1><div class="card-grid"><div class="edit-box"><h2>Antonija</h2><p>Silmaču saimniece.</p></div><div class="edit-box"><h2>Aleksis</h2><p>Mīl Elīnu.</p></div><div class="edit-box"><h2>Elīna</h2><p>Kalpone Silmačos.</p></div></div><div class="buttons"><button onclick="showPage('sk-home')">Atpakaļ</button></div></div></div>
+
+<div id="sk-citati" class="page"><div class="hero"><h1>Citāti</h1><div class="edit-box"><p>“Neaizmirstiet, draugi, ka tā ir joku luga.”</p></div><div class="buttons"><button onclick="showPage('sk-home')">Atpakaļ</button></div></div></div>
+
+<div id="sk-viedokli" class="page"><div class="hero"><h1>Mūsu viedoklis</h1><div class="edit-box"><p>Jautra, viegla un tradicionāla latviešu luga.</p></div><div class="buttons"><button onclick="showPage('sk-home')">Atpakaļ</button></div></div></div>
+
+<div id="na-home" class="page">
+<div class="hero">
+<h1>Nāves ēnā</h1>
+<p>Psiholoģisks stāsts par izdzīvošanu.</p>
+<div class="buttons">
+<button onclick="showPage('na-sizets')">Sižets</button>
+<button onclick="showPage('na-autors')">Autors</button>
+<button onclick="showPage('na-varoni')">Varoņi</button>
+<button onclick="showPage('na-citati')">Citāti</button>
+<button onclick="showPage('na-viedokli')">Viedoklis</button>
+<button onclick="showPage('menu')">Izvēlne</button>
+</div>
+</div>
+</div>
+
+<div id="na-sizets" class="page"><div class="hero"><h1>Sižets</h1><div class="edit-box"><p>14 zvejnieki cīnās par dzīvību uz dreifējoša ledus gabala.</p></div><div class="buttons"><button onclick="showPage('na-home')">Atpakaļ</button></div></div></div>
+
+<div id="na-autors" class="page"><div class="hero"><h1>Autors</h1><div class="edit-box"><p>Noveli sarakstīja Rūdolfs Blaumanis 1899. gadā.</p></div><div class="buttons"><button onclick="showPage('na-home')">Atpakaļ</button></div></div></div>
+
+<div id="na-varoni" class="page"><div class="hero"><h1>Varoņi</h1><div class="card-grid"><div class="edit-box"><h2>Grīntāls</h2></div><div class="edit-box"><h2>Kārlēns</h2></div><div class="edit-box"><h2>Vecais Dalda</h2></div></div><div class="buttons"><button onclick="showPage('na-home')">Atpakaļ</button></div></div></div>
+
+<div id="na-citati" class="page"><div class="hero"><h1>Citāti</h1><div class="edit-box"><p>“Dzīvība cilvēkam ir visdārgākā manta.”</p></div><div class="buttons"><button onclick="showPage('na-home')">Atpakaļ</button></div></div></div>
+
+<div id="na-viedokli" class="page"><div class="hero"><h1>Mūsu viedoklis</h1><div class="edit-box"><p>Emocionāls un aizraujošs darbs par cilvēka izvēlēm.</p></div><div class="buttons"><button onclick="showPage('na-home')">Atpakaļ</button></div></div></div>
+
+<script>
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
